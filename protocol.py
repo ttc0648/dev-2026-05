@@ -10,15 +10,23 @@ def handle_message(message: str) -> str:
         return "PONG"
 
     if command == "ECHO":
-        # TODO: return the text after ECHO
+        if len(parts) > 1:
+            return " ".join(parts[1:])
         return ""
 
     if command == "UPPER":
-        # TODO: convert the remaining text to uppercase
+        if len(parts) > 1:
+            return " ".join(parts[1:]).upper()
         return ""
 
     if command == "ADD":
-        # TODO: add two integers like: ADD 1 2
-        return "0"
+        if len(parts) == 3:
+            try:
+                num1 = int(parts[1])
+                num2 = int(parts[2])
+                return str(num1 + num2)
+            except ValueError:
+                return "ERROR invalid arguments"  # 修改这里
+        return "ERROR invalid arguments"  # 修改这里
 
     return "ERROR unknown command"
