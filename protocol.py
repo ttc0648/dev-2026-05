@@ -26,7 +26,7 @@ def handle_message(message: str) -> str:
                 num2 = int(parts[2])
                 return str(num1 + num2)
             except ValueError:
-                return "ERROR invalid arguments"  # 修改这里
-        return "ERROR invalid arguments"  # 修改这里
+                return "ERROR invalid arguments"
+        return "ERROR invalid arguments"
 
     return "ERROR unknown command"
